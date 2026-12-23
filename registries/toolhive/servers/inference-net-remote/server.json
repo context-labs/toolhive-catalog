@@ -1,0 +1,76 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "io.github.stacklok": {
+        "https://mcp.inference.net/mcp": {
+          "custom_metadata": {
+            "author": "Inference.net",
+            "homepage": "https://docs.inference.net/integrations/mcp-server"
+          },
+          "overview": "## Inference.net (Remote)\n\nInference.net's official hosted MCP server enables AI assistants to inspect callable open-weight models, manage dedicated GPU deployments, review team credit balances and billing history, and inspect inference requests, traces, and spans. Use it to compare model capabilities and pricing, plan or operate dedicated GPU deployments, and debug production inference traffic.\n\n### Setup\n\nRun `thv run inference-net-remote --remote-auth` and complete browser OAuth sign-in. The server supports OAuth 2.1 with PKCE and Dynamic Client Registration, so no pre-created OAuth app or static API key is required for interactive use. During consent, choose either a single project or all team projects, and select read-only (default) or read+write access. Granting read+write scope permits creating, updating, starting, and stopping billable dedicated GPU deployments. For headless or CI workflows, pass an Inference.net API key in the `Authorization: Bearer` header. See the [MCP server documentation](https://docs.inference.net/integrations/mcp-server) for full setup details.",
+          "status": "Active",
+          "tags": [
+            "remote",
+            "ai",
+            "llm",
+            "inference",
+            "gpu",
+            "deployments",
+            "observability",
+            "oauth"
+          ],
+          "tier": "Official",
+          "tools": [
+            "create_deployment",
+            "deployment_get_deployment_events",
+            "deployment_get_pricing_quote",
+            "deployment_is_public_model_identifier_available",
+            "deployment_list_allowed_instance_types_for_model",
+            "deployment_list_open_source_models",
+            "deployment_update_deployment",
+            "get_deployment",
+            "get_inference",
+            "get_project",
+            "get_span",
+            "get_trace",
+            "list_deployments",
+            "list_inference_facets",
+            "list_inferences",
+            "list_models",
+            "list_projects",
+            "list_span_facets",
+            "list_spans",
+            "list_trace_facets",
+            "list_traces",
+            "start_deployment",
+            "stop_deployment",
+            "team_get_billing_records_by_reference",
+            "team_get_credit_balance",
+            "team_list_billing_records",
+            "whoami"
+          ]
+        }
+      }
+    }
+  },
+  "description": "Manage Inference.net models, dedicated GPU deployments, inference logs, and team billing.",
+  "icons": [
+    {
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ],
+      "src": "https://raw.githubusercontent.com/stacklok/toolhive-registry/main/registries/toolhive/servers/inference-net-remote/icon.svg"
+    }
+  ],
+  "name": "io.github.stacklok/inference-net-remote",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.inference.net/mcp"
+    }
+  ],
+  "title": "Inference.net (Remote)",
+  "version": "1.0.0"
+}
